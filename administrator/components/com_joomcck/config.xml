@@ -90,7 +90,18 @@
 		<field label="XML_FIELD_LABEL_CNF_BADWORDS" name="censor_words" type="textarea" default="fuck, porn, porno, bitch" description="XML_FIELD_DESCR_CNF_BADWORDS" cols="35" rows="5" />
 		<field label="XML_FIELD_LABEL_CNF_REPLACE" name="censor_replace" type="text" default="CENSORED" />
 	</fieldset>
-	
+
+	<fieldset name="ai" label="AI Configuration">
+		<field name="ai_provider" type="list" default="ollama" label="AI Provider">
+			<option value="ollama">Ollama</option>
+			<option value="lmstudio">LM Studio</option>
+			<option value="ollama_cloud">Ollama Cloud</option>
+		</field>
+		<field name="ai_base_url" type="text" default="http://localhost:11434" label="Base URL" description="URL for the AI provider API" />
+		<field name="ai_model" type="text" default="llama3" label="Model Name" />
+		<field name="ai_api_key" type="password" label="API Key" description="If required by the provider" />
+	</fieldset>
+
 	<fieldset name="permissions" label="JCONFIG_PERMISSIONS_LABEL" description="JCONFIG_PERMISSIONS_DESC">
 		<field name="rules" type="rules" label="JCONFIG_PERMISSIONS_LABEL" class="inputbox" filter="rules" validate="rules" component="com_joomcck" section="component" />
 	</fieldset>
